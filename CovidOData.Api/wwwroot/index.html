@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COVID-19 OData Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">OData COVID-19 Data Flow</p>
+      <h1>COVID-19 Cases World Wide</h1>
+    </div>
+    <a class="odata-link" href="/odata/$metadata">OData metadata</a>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Metric selector">
+      <button class="metric-button active" data-metric="Confirmed">Confirmed</button>
+      <button class="metric-button" data-metric="Active">Active</button>
+      <button class="metric-button" data-metric="Recovered">Recovered</button>
+      <button class="metric-button" data-metric="Deaths">Deaths</button>
+      <button class="metric-button" data-metric="DailyIncrease">Daily Increase</button>
+    </section>
+
+    <section class="stats" aria-label="Global totals">
+      <article>
+        <span>Confirmed</span>
+        <strong id="statConfirmed">0</strong>
+      </article>
+      <article>
+        <span>Active</span>
+        <strong id="statActive">0</strong>
+      </article>
+      <article>
+        <span>Recovered</span>
+        <strong id="statRecovered">0</strong>
+      </article>
+      <article>
+        <span>Deaths</span>
+        <strong id="statDeaths">0</strong>
+      </article>
+    </section>
+
+    <section class="visual visual-map">
+      <div class="section-title">
+        <h2 id="mapTitle"># of Cases World Wide</h2>
+        <span id="lastUpdate"></span>
+      </div>
+      <div id="map" class="chart"></div>
+    </section>
+
+    <section class="visual visual-tree">
+      <div class="section-title">
+        <h2>Treemap of Countries</h2>
+        <span>The treemap shows the number of cases in different countries and their percent of total cases worldwide.</span>
+      </div>
+      <div id="treemap" class="chart"></div>
+    </section>
+
+    <section class="table-wrap">
+      <div class="section-title">
+        <h2>Top Countries</h2>
+        <span>Data source: Johns Hopkins CSSE COVID-19 CSV time series</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>Confirmed</th>
+            <th>Active</th>
+            <th>Recovered</th>
+            <th>Deaths</th>
+            <th>Daily Increase</th>
+          </tr>
+        </thead>
+        <tbody id="countryRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

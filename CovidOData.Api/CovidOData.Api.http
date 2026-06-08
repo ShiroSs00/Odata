@@ -1,0 +1,6 @@
+@CovidOData.Api_HostAddress = http://localhost:5125
+
+GET {{CovidOData.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
